@@ -1,0 +1,100 @@
+/* Адаптивные правила (КР №4 унаследовал их от КР №3) */
+
+/* ===============================
+  17. Адаптивность и доступность
+   =============================== */
+
+@media (max-width: 1000px) {
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .categories { grid-template-columns: repeat(2, 1fr); }
+  .contact-cards { grid-template-columns: repeat(2, 1fr); }
+  .booking-layout,
+  .product__layout,
+  .about,
+  .zone { grid-template-columns: 1fr; }
+  .booking-layout__aside { position: static; }
+}
+
+@media (max-width: 860px) {
+  .site-header__burger { display: block; }
+
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    padding: var(--space-sm) var(--space-md) var(--space-md);
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+  }
+
+  .site-nav--open { display: block; }
+  .site-nav__list { flex-direction: column; }
+  .site-nav__link { display: block; }
+  .site-header__cta { display: none; }
+  .site-header__tools { margin-left: auto; }
+
+  .carousel__slide {
+    grid-template-columns: 1fr;
+    padding: var(--space-xl) 56px var(--space-2xl);
+    min-height: 0;
+  }
+
+  .carousel__image { display: none; }
+  .carousel__title { font-size: 1.8rem; }
+  .features,
+  .steps-list { grid-template-columns: 1fr; }
+  .catalog-layout { grid-template-columns: 1fr; }
+
+  /* на узком экране фильтры не «прилипают» */
+  .catalog-filters {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .products-grid,
+  .products-grid--catalog { grid-template-columns: 1fr; }
+  .categories,
+  .contact-cards,
+  .check-list,
+  .calendar,
+  .site-footer__inner { grid-template-columns: 1fr; }
+  .booking-form__row,
+  .booking-form__row--3,
+  .choice,
+  .choice--compact { grid-template-columns: 1fr; }
+  .steps__label { display: none; }
+  .steps__item--active .steps__label { display: inline; }
+  .section__title--xl { font-size: 1.8rem; }
+  .carousel__arrow { display: none; }
+  .carousel__slide { padding: var(--space-lg) var(--space-md) var(--space-2xl); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---- КР №4: адаптивность новых блоков ---- */
+@media (max-width: 1000px) {
+  .cart-layout { grid-template-columns: 1fr; }
+  .cart-summary { position: static; }
+}
+@media (max-width: 600px) {
+  .cart-item { grid-template-columns: 72px minmax(0, 1fr); }
+  .cart-item__image { width: 72px; height: 56px; }
+  .cart-item .stepper, .cart-item__price, .cart-item__remove { grid-column: 2; justify-self: start; }
+  .quick-view__panel { grid-template-columns: 1fr; padding: var(--space-md); }
+  .toast-region { left: var(--space-md); }
+  .site-header__cta { display: none; }
+}
